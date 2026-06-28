@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Verificación de Certificado - PROCEDAT PERÚ</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;
+    background-color:#f0f5fa;
+    background-image:
+        linear-gradient(rgba(0,102,204,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,102,204,.04) 1px, transparent 1px);
+    background-size:30px 30px;
+    color:#1e293b;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+.certificate-container{
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(12px);
+    width:100%;
+    max-width:450px;
+    padding:32px 22px;
+    border-radius:18px;
+    border:2px solid #0066cc;
+    position:relative;
+    overflow:hidden;
+    box-shadow:
+        0 15px 35px rgba(0,102,204,.12),
+        0 0 60px rgba(0,102,204,.05);
+}
+
+/* Esquinas futuristas */
+.certificate-container::before{
+    content:'';
+    position:absolute;
+    top:12px;
+    left:12px;
+    width:60px;
+    height:60px;
+    border-top:3px solid #0066cc;
+    border-left:3px solid #0066cc;
+    border-radius:10px;
+}
+
+.certificate-container::after{
+    content:'';
+    position:absolute;
+    bottom:12px;
+    right:12px;
+    width:60px;
+    height:60px;
+    border-bottom:3px solid #0066cc;
+    border-right:3px solid #0066cc;
+    border-radius:10px;
+}
+
+.header-grid{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:15px;
+}
+
+/* Barra tecnológica */
+.tech-frame{
+    width:100%;
+    max-width:280px;
+    height:40px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.tech-frame::before,
+.tech-frame::after{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:2px;
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            #0066cc,
+            #66b3ff,
+            #0066cc,
+            transparent
+        );
+    box-shadow:0 0 10px rgba(0,102,204,.35);
+}
+
+.tech-frame::before{
+    top:8px;
+}
+
+.tech-frame::after{
+    bottom:8px;
+}
+
+.tech-frame span{
+    width:12px;
+    height:12px;
+    border:2px solid #0066cc;
+    border-radius:50%;
+    margin:0 10px;
+    box-shadow:0 0 10px rgba(0,102,204,.35);
+}
+
+.institution-type{
+    font-size:13px;
+    font-weight:700;
+    color:#004499;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.institution-name{
+    font-size:clamp(20px,5vw,26px);
+    font-weight:900;
+    color:#cc0000;
+    text-transform:uppercase;
+    margin:6px 0;
+    text-shadow:1px 1px 1px rgba(0,0,0,.05);
+}
+
+.resolution{
+    font-size:10px;
+    color:#64748b;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+.authority{
+    margin-top:6px;
+    font-size:12px;
+    color:#334155;
+    font-style:italic;
+}
+
+.divider{
+    border:none;
+    height:2px;
+    margin:20px 0;
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            #0066cc,
+            transparent
+        );
+}
+
+.main-action{
+    text-align:center;
+    font-size:clamp(24px,7vw,34px);
+    font-weight:900;
+    color:#0066cc;
+    letter-spacing:3px;
+    text-shadow:0 0 10px rgba(0,102,204,.15);
+}
+
+.content-layout{
+    margin-top:20px;
+    text-align:center;
+    line-height:1.8;
+}
+
+.prefix{
+    display:block;
+    font-size:12px;
+    color:#64748b;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+}
+
+.data-highlight{
+    font-size:clamp(18px,4vw,22px);
+    font-weight:800;
+    color:#0f172a;
+    display:inline-block;
+    padding:2px 8px;
+    background:
+        linear-gradient(
+            180deg,
+            transparent 60%,
+            rgba(0,102,204,.08) 40%
+        );
+    word-break:break-word;
+}
+
+.module-highlight{
+    font-size:clamp(20px,5vw,26px);
+    font-weight:900;
+    color:#0066cc;
+    text-shadow:0 0 8px rgba(0,102,204,.12);
+}
+
+.legal-text{
+    margin-top:20px;
+    text-align:center;
+    font-size:14px;
+    color:#475569;
+    line-height:1.6;
+}
+
+.value-node{
+    color:#0f172a;
+    font-weight:800;
+    border-bottom:2px solid #0066cc;
+    padding:0 4px;
+}
+
+.date-footer{
+    margin-top:25px;
+    text-align:center;
+    font-size:13px;
+    color:#475569;
+    font-weight:600;
+}
+
+.secure-badge-panel{
+    text-align:center;
+    margin-top:25px;
+}
+
+.secure-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 18px;
+    border-radius:30px;
+    background:rgba(0,102,204,.06);
+    border:1px solid #0066cc;
+    color:#0066cc;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    box-shadow:0 0 12px rgba(0,102,204,.1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="certificate-container">
+
+    <div class="header-grid">
+
+        <div class="tech-frame">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="institution-type">
+            Sistema Nacional de Verificación
+        </div>
+
+        <div class="institution-name">
+            PROCEDAT PERÚ
+        </div>
+
+        <div class="resolution">
+            REGISTRO DE VALIDACIÓN DOCUMENTARIA
+        </div>
+
+        <div class="authority">
+            Plataforma oficial de consulta y validación electrónica
+        </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <div class="main-action">
+        ✓ VERIFICADO
+    </div>
+
+    <div class="content-layout">
+
+        <span class="prefix">
+            Titular
+        </span>
+
+        <div class="data-highlight">
+            ISRAEL TICLLACURI
+        </div>
+
+        <br><br>
+
+        <span class="prefix">
+            Programa Académico
+        </span>
+
+        <div class="module-highlight">
+            ADMINISTRACIÓN
+        </div>
+
+    </div>
+
+    <div class="legal-text">
+        El presente registro ha sido validado
+        electrónicamente y mantiene el estado
+        <span class="value-node">VIGENTE</span>
+        dentro del sistema de verificación documental.
+    </div>
+
+    <div class="date-footer">
+        Fecha de validación: 28 de junio de 2026
+    </div>
+
+    <div class="secure-badge-panel">
+        <div class="secure-badge">
+            🔒 Certificado Digital Verificado
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
