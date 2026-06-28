@@ -13,21 +13,39 @@
     box-sizing:border-box;
 }
 
+/* 🔥 FONDO FUTURISTA COMPLETO */
 body{
     font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;
-    background-color:#f0f5fa;
-    background-image:
-        linear-gradient(rgba(0,102,204,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,102,204,.04) 1px, transparent 1px);
-    background-size:30px 30px;
-    color:#1e293b;
     min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
     padding:15px;
+    color:#1e293b;
+
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0,102,204,.30), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(0,255,200,.15), transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(120,80,255,.18), transparent 50%),
+        radial-gradient(circle at 30% 70%, rgba(0,150,255,.12), transparent 45%),
+        linear-gradient(135deg, #040712, #050b1f, #02040a);
+
+    background-attachment: fixed;
+    overflow-x:hidden;
 }
 
+/* partículas suaves */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: 35px 35px;
+    opacity:.25;
+    pointer-events:none;
+}
+
+/* CONTENEDOR */
 .certificate-container{
     background:rgba(255,255,255,.92);
     backdrop-filter:blur(12px);
@@ -39,11 +57,11 @@ body{
     position:relative;
     overflow:hidden;
     box-shadow:
-        0 15px 35px rgba(0,102,204,.12),
-        0 0 60px rgba(0,102,204,.05);
+        0 15px 35px rgba(0,102,204,.15),
+        0 0 80px rgba(0,102,204,.08);
 }
 
-/* Esquinas futuristas */
+/* esquinas */
 .certificate-container::before{
     content:'';
     position:absolute;
@@ -68,6 +86,7 @@ body{
     border-radius:10px;
 }
 
+/* HEADER */
 .header-grid{
     display:flex;
     flex-direction:column;
@@ -76,7 +95,6 @@ body{
     gap:15px;
 }
 
-/* Barra tecnológica */
 .tech-frame{
     width:100%;
     max-width:280px;
@@ -93,25 +111,11 @@ body{
     position:absolute;
     width:100%;
     height:2px;
-    background:
-        linear-gradient(
-            to right,
-            transparent,
-            #0066cc,
-            #66b3ff,
-            #0066cc,
-            transparent
-        );
-    box-shadow:0 0 10px rgba(0,102,204,.35);
+    background:linear-gradient(to right, transparent,#0066cc,#66b3ff,#0066cc,transparent);
 }
 
-.tech-frame::before{
-    top:8px;
-}
-
-.tech-frame::after{
-    bottom:8px;
-}
+.tech-frame::before{ top:8px; }
+.tech-frame::after{ bottom:8px; }
 
 .tech-frame span{
     width:12px;
@@ -119,9 +123,9 @@ body{
     border:2px solid #0066cc;
     border-radius:50%;
     margin:0 10px;
-    box-shadow:0 0 10px rgba(0,102,204,.35);
 }
 
+/* TEXTO */
 .institution-type{
     font-size:13px;
     font-weight:700;
@@ -131,50 +135,42 @@ body{
 }
 
 .institution-name{
-    font-size:clamp(20px,5vw,26px);
+    font-size:26px;
     font-weight:900;
     color:#cc0000;
     text-transform:uppercase;
-    margin:6px 0;
-    text-shadow:1px 1px 1px rgba(0,0,0,.05);
 }
 
 .resolution{
     font-size:10px;
     color:#64748b;
     font-weight:600;
-    letter-spacing:.5px;
 }
 
 .authority{
-    margin-top:6px;
     font-size:12px;
     color:#334155;
     font-style:italic;
 }
 
+/* separador */
 .divider{
     border:none;
     height:2px;
     margin:20px 0;
-    background:
-        linear-gradient(
-            to right,
-            transparent,
-            #0066cc,
-            transparent
-        );
+    background:linear-gradient(to right, transparent,#0066cc,transparent);
 }
 
+/* estado */
 .main-action{
     text-align:center;
-    font-size:clamp(24px,7vw,34px);
+    font-size:32px;
     font-weight:900;
     color:#0066cc;
     letter-spacing:3px;
-    text-shadow:0 0 10px rgba(0,102,204,.15);
 }
 
+/* contenido */
 .content-layout{
     margin-top:20px;
     text-align:center;
@@ -190,27 +186,20 @@ body{
 }
 
 .data-highlight{
-    font-size:clamp(18px,4vw,22px);
+    font-size:20px;
     font-weight:800;
     color:#0f172a;
-    display:inline-block;
     padding:2px 8px;
-    background:
-        linear-gradient(
-            180deg,
-            transparent 60%,
-            rgba(0,102,204,.08) 40%
-        );
-    word-break:break-word;
+    background:linear-gradient(180deg, transparent 60%, rgba(0,102,204,.08) 40%);
 }
 
 .module-highlight{
-    font-size:clamp(20px,5vw,26px);
+    font-size:24px;
     font-weight:900;
     color:#0066cc;
-    text-shadow:0 0 8px rgba(0,102,204,.12);
 }
 
+/* legal */
 .legal-text{
     margin-top:20px;
     text-align:center;
@@ -220,12 +209,12 @@ body{
 }
 
 .value-node{
-    color:#0f172a;
     font-weight:800;
     border-bottom:2px solid #0066cc;
     padding:0 4px;
 }
 
+/* fecha */
 .date-footer{
     margin-top:25px;
     text-align:center;
@@ -234,6 +223,7 @@ body{
     font-weight:600;
 }
 
+/* badge */
 .secure-badge-panel{
     text-align:center;
     margin-top:25px;
@@ -250,9 +240,7 @@ body{
     color:#0066cc;
     font-size:10px;
     font-weight:700;
-    letter-spacing:1px;
     text-transform:uppercase;
-    box-shadow:0 0 12px rgba(0,102,204,.1);
 }
 </style>
 </head>
@@ -264,9 +252,7 @@ body{
     <div class="header-grid">
 
         <div class="tech-frame">
-            <span></span>
-            <span></span>
-            <span></span>
+            <span></span><span></span><span></span>
         </div>
 
         <div class="institution-type">
@@ -295,35 +281,35 @@ body{
 
     <div class="content-layout">
 
-        <span class="prefix">
-            Titular
-        </span>
-
+        <span class="prefix">Titular</span>
         <div class="data-highlight">
-            ISRAEL TICLLACURI
+            TICLLACURI QUISPE, ISRAEL
         </div>
 
         <br><br>
 
-        <span class="prefix">
-            Programa Académico
-        </span>
-
+        <span class="prefix">Módulo</span>
         <div class="module-highlight">
-            ADMINISTRACIÓN
+            OFIMÁTICA
+        </div>
+
+        <br><br>
+
+        <span class="prefix">Institución</span>
+        <div class="data-highlight">
+            PROCEDAT PERÚ
         </div>
 
     </div>
 
     <div class="legal-text">
-        El presente registro ha sido validado
-        electrónicamente y mantiene el estado
+        El presente registro ha sido validado electrónicamente y mantiene el estado
         <span class="value-node">VIGENTE</span>
         dentro del sistema de verificación documental.
     </div>
 
     <div class="date-footer">
-        Fecha de validación: 28 de junio de 2026
+        Fecha de emisión: 24 de julio de 2024
     </div>
 
     <div class="secure-badge-panel">
